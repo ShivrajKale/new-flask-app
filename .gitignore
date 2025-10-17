@@ -1,0 +1,12 @@
+# Node.js dependencies
+/frontend/node_modules
+/frontend/npm-debug.log
+
+# Python dependencies
+/backend/env
+/backend/__pycache__
+/backend/*.pyc
+
+# IDE/Editor files
+.vscode/
+.DS_Store

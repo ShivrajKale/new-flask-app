@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Score Grading System (Assignment 5)</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        label, input, button { display: block; margin-bottom: 10px; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <h1>Grade Calculation Form</h1>
+
+    <form id="gradeForm">
+        <label for="scoreInput">Enter Score (0-100):</label>
+        <input type="number" id="scoreInput" name="score" min="0" max="100" required>
+        <button type="submit">Get Grade</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('gradeForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const score = document.getElementById('scoreInput').value;
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Calculating...';
+
+            const backendUrl = 'http://localhost:5000/calculate_grade';
+
+            try {
+           
+                const response = await fetch(backendUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json', 
+                    },
+                  
+                    body: JSON.stringify({ score: score })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+            
+                if (data.error) {
+                    resultDiv.innerHTML = `Error: ${data.error}`;
+                } else {
+                    resultDiv.innerHTML = `Score: ${data.score} | Grade: **${data.grade}**`;
+                }
+
+            } catch (error) {
+                console.error('Fetch error:', error);
+                resultDiv.innerHTML = `Failed to connect to backend: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>
